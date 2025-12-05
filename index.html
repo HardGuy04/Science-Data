@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Báo cáo Phân tích GDP Toàn cầu (2000–2021)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    h2 { font-size: 1.5rem; color: #2c3e50; margin: 30px 0 15px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+    .chart-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .chart-card:hover { transform: translateY(-5px); }
+    .chart-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; color: #2c3e50; }
+    .chart-desc { font-size: 0.95rem; color: #555; margin-bottom: 15px; }
+    .chart-img { width: 100%; border-radius: 8px; border: 1px solid #eee; }
+    iframe { width: 100%; height: 500px; border: none; border-radius: 8px; }
+    .source {
+      font-size: 0.8rem;
+      color: #7f8c8d;
+      text-align: right;
+      margin-top: 10px;
+      font-style: italic;
+    }
+    .highlight { color: #e74c3c; font-weight: bold; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .chart-card { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>Phân tích GDP Toàn cầu (2000–2021)</h1>
+      <p>Dữ liệu từ <strong>World Bank</strong></strong></p>
+    </header>
+
+    <!-- 1. Histogram: GDP Growth -->
+    <div class="chart-card">
+      <div class="chart-title">1. Phân bố Tăng trưởng GDP Toàn cầu (2021)</div>
+      <div class="chart-desc">
+        <strong>Histogram + KDE</strong>: Hiển thị số lượng quốc gia theo mức tăng trưởng GDP.<br>
+        <span class="highlight">Phần lớn</span> tập trung ở <span class="highlight">0–10%</span>, có đuôi dài bên trái (suy thoái).
+      </div>
+      <img src="charts/hist_gdp_growth.png" alt="Histogram GDP Growth" class="chart-img">
+      <div class="source">Nguồn: World Bank | Đơn vị: %</div>
+    </div>
+
+    <!-- 2. Histogram: GDP per capita -->
+    <div class="chart-card">
+      <div class="chart-title">2. Phân bố GDP Bình quân Đầu người (2021)</div>
+      <div class="chart-desc">
+        <strong>Thang log</strong>: Phân bố lệch phải mạnh, phần lớn quốc gia dưới <span class="highlight">10.000 USD</span>.
+      </div>
+      <img src="charts/hist_gdp_percap.png" alt="Histogram GDP per capita" class="chart-img">
+      <div class="source">Nguồn: World Bank | Đơn vị: USD (log scale)</div>
+    </div>
+
+    <!-- 3. Histogram: Tổng GDP -->
+    <div class="chart-card">
+        <div class="chart-title">3. Phân bố Tổng GDP Quốc gia (2021)</div>
+        <div class="chart-desc">
+          <strong>Thang log</strong>: Phân bố lệch phải cực mạnh.<br>
+          <span class="highlight">Mỹ (~23 nghìn tỷ USD)</span> và <span class="highlight">Trung Quốc (~18 nghìn tỷ)</span> vượt trội.<br>
+          Phần lớn quốc gia dưới <span class="highlight">100 tỷ USD</span>.
+        </div>
+        <img src="charts/hist_gdp_total.png" alt="Histogram Tổng GDP" class="chart-img">
+        <div class="source">Nguồn: World Bank | Đơn vị: USD (log scale)</div>
+      </div>
+
+    <!-- 4. Boxplot by Continent -->
+    <div class="chart-card">
+      <div class="chart-title">4. Tăng trưởng GDP theo Châu lục (2021)</div>
+      <div class="chart-desc">
+        <strong>Boxplot</strong>: So sánh Q1, Median, Q3, ngoại lai.<br>
+        <span class="highlight">Châu Á</span> có tăng trưởng cao nhất (<span class="highlight">7.24%</span>), <span class="highlight">Châu Âu</span> thấp nhất.
+      </div>
+      <img src="charts/box_gdp_growth_by_continent.png" alt="Boxplot by Continent" class="chart-img">
+      <div class="source">Nguồn: World Bank | Đơn vị: % | Điểm đỏ: Trung bình</div>
+    </div>
+
+    <!-- 5. Violin Plot -->
+    <div class="chart-card">
+      <div class="chart-title">5. Phân bố Tăng trưởng GDP (Violin Plot)</div>
+      <div class="chart-desc">
+        <strong>Violin Plot</strong>: Kết hợp hộp (Q1–Q3) và mật độ phân bố.<br>
+        <span class="highlight">Median: ~4.5%</span> | Đuôi dài bên trái: suy thoái nặng.
+      </div>
+      <img src="charts/violin_gdp_growth_exact.png" alt="Violin Plot" class="chart-img">
+      <div class="source">Nguồn: World Bank | Đơn vị: % | Hộp trong: IQR</div>
+    </div>
+
+    <!-- 6. Area/Line Chart: Time Series -->
+    <div class="chart-card">
+      <div class="chart-title">6. Xu hướng GDP Bình quân Đầu người (2000–2021)</div>
+      <div class="chart-desc">
+        <strong>Trung vị toàn cầu</strong>: Tăng ổn định từ ~3.000 USD → ~6.000 USD.
+      </div>
+      <iframe src="charts/area_gdp_percap.html" title="Area Chart"></iframe>
+      <div class="source">Nguồn: World Bank | Đơn vị: USD</div>
+      <iframe src="charts/line_gdp_percap.html" title="Area Chart"></iframe>
+    </div>
+
+    <!-- 7. Scatter Plot -->
+    <div class="chart-card">
+      <div class="chart-title">7. Mối quan hệ: GDP Bình quân vs Tăng trưởng</div>
+      <div class="chart-desc">
+        <strong>Không có tương quan rõ ràng</strong>: Quốc gia giàu không nhất thiết tăng trưởng nhanh.
+      </div>
+      <iframe src="charts/scatter_gdp.html" title="Scatter Plot"></iframe>
+      <div class="source">Nguồn: World Bank | Trục X: log scale</div>
+    </div>
+
+    <!-- 8. Heatmap -->
+    <div class="chart-card">
+      <div class="chart-title">8. Ma trận Tương quan</div>
+      <div class="chart-desc">
+        <strong>GDP và GDP/cap tương quan cao (~0.99)</strong>, nhưng với tăng trưởng thì <span class="highlight">gần 0</span>.
+      </div>
+      <img src="charts/heatmap_corr.png" alt="Heatmap" class="chart-img">
+      <div class="source">Nguồn: World Bank | Hệ số Pearson</div>
+    </div>
+
+    <!-- 9. Treemap -->
+    <div class="chart-card">
+      <div class="chart-title">9. Phân bố Tổng GDP theo Quốc gia & Châu lục</div>
+      <div class="chart-desc">
+        <strong>Treemap</strong>: Mỹ, Trung Quốc chiếm phần lớn.
+      </div>
+      <iframe src="charts/treemap_gdp.html" title="Treemap"></iframe>
+      <div class="source">Nguồn: World Bank | Đơn vị: Nghìn tỷ USD</div>
+    </div>
+
+    <!-- 10. Bản đồ GDP Bình quân Đầu người -->
+    <div class="chart-card">
+        <div class="chart-title">10. Bản đồ GDP Bình quân Đầu người (2021)</div>
+        <div class="chart-desc">
+          <strong>Choropleth Map</strong>: Màu càng đậm → GDP/cap càng cao.<br>
+          <span class="highlight">Qatar, Luxembourg, Singapore</span> dẫn đầu (>100.000 USD).<br>
+          <span class="highlight">Châu Phi</span> chủ yếu dưới <span class="highlight">2.000 USD</span>.
+        </div>
+        <iframe src="charts/map_gdp_percap.html" title="Bản đồ GDP/cap"></iframe>
+        <div class="source">Nguồn: World Bank | Đơn vị: USD | Màu: Viridis</div>
+      </div>
+
+    <!-- 11. Choropleth Map -->
+    <div class="chart-card">
+      <div class="chart-title">11. Bản đồ Tổng GDP (Tỷ USD)</div>
+      <div class="chart-desc">
+        <strong>Mỹ, Trung Quốc, Nhật Bản</strong> dẫn đầu.
+      </div>
+      <iframe src="charts/map_gdp.html" title="Choropleth Map"></iframe>
+      <div class="source">Nguồn: World Bank | Đơn vị: Tỷ USD</div>
+    </div>
+    <!-- 10. Sunburst Chart -->
+    <div class="chart-card">
+        <div class="chart-title">12. Phân bố Tổng GDP theo Châu lục & Quốc gia (Sunburst)</div>
+        <div class="chart-desc">
+          <strong>Sunburst</strong>: Biểu đồ phân cấp dạng vòng tròn.<br>
+          <span class="highlight">Mỹ, Trung Quốc, Nhật Bản</span> chiếm phần lớn GDP toàn cầu.<br>
+          Tương tác: <em>click để zoom vào từng châu lục</em>.
+        </div>
+        <iframe src="charts/sunburst_gdp.html" title="Sunburst Chart"></iframe>
+        <div class="source">Nguồn: World Bank | Đơn vị: Nghìn tỷ USD | Tương tác: Plotly</div>
+      </div>
+
+    <!-- 12. Word Cloud -->
+    <div class="chart-card">
+      <div class="chart-title">13. Word Cloud: Quy mô GDP</div>
+      <div class="chart-desc">
+        <strong>Cỡ chữ ~ Tổng GDP</strong>: Mỹ, Trung Quốc, Nhật Bản nổi bật nhất.
+      </div>
+      <img src="charts/wordcloud_gdp.png" alt="Word Cloud" class="chart-img">
+      <div class="source">Nguồn: World Bank</div>
+    </div>
+
+    <!-- 13. Network Graph -->
+    <div class="chart-card">
+      <div class="chart-title">14. Mạng Tương quan giữa các Chỉ số</div>
+      <div class="chart-desc">
+        <strong>Độ dày cạnh = độ tương quan</strong>: GDP và GDP/cap liên kết mạnh.
+      </div>
+      <img src="charts/network_corr.png" alt="Network Graph" class="chart-img">
+      <div class="source">Nguồn: World Bank</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 NTT_B22DCCN874 | Phân tích Dữ liệu Kinh tế với Python</p>
+      <p>Dữ liệu: <a href="https://data.worldbank.org" target="_blank">World Bank Open Data</a></p>
+    </footer>
+  </div>
+</body>
+</html>
